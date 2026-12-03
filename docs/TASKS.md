@@ -65,15 +65,15 @@ Untuk MVP, kerjakan hanya dunia 0, 1, dan 5 (+ satu dunia tengah).
 
 ## Fase 5 — Optimasi dan Rilis
 
-- [ ] T5.1 Deteksi tier GPU (`detect-gpu`) dan preset kualitas (tinggi / sedang / rendah) — 3 jam
-- [ ] T5.2 Versi mobile: kurangi partikel, matikan outline, panel bottom sheet — 4 jam
-- [ ] T5.3 `prefers-reduced-motion`: transisi fade tanpa fly-through — 2 jam
-- [ ] T5.4 Fallback tanpa WebGL (halaman statis + gambar render) — 3 jam
-- [ ] T5.5 Aksesibilitas: fokus keyboard, label tombol, teks di DOM, kontras terverifikasi — 3 jam
-- [ ] T5.6 SEO dasar: title, meta description, Open Graph image — 1 jam
-- [ ] T5.7 Audit ukuran: total GLB < 8 MB, first load < 2 MB — 2 jam
-- [ ] T5.8 Uji lintas peramban (Chrome, Firefox, Safari) dan perangkat nyata — 3 jam
-- [ ] T5.9 Workflow deploy (GitHub Actions → hosting) dan `docs/credits.md` — 2 jam
+- [x] T5.1 Tiga tingkat kualitas (`high`/`medium`/`low`): tebakan awal dari layar sentuh/RAM/CPU, turun otomatis lewat drei `PerformanceMonitor`. `detect-gpu` tidak dipakai karena mengunduh data benchmark dari CDN pihak ketiga
+- [x] T5.2 Mobile: partikel dikurangi per kualitas, panel 3D diganti bottom sheet, FOV dan offset kamera disesuaikan layar potret. Outline belum ada sehingga tidak ada yang dimatikan
+- [x] T5.3 `prefers-reduced-motion`: tanpa parallax, lonjakan FOV, aberasi, partikel bergerak, flash, dan lompat halus. Kamera tetap mengikuti scroll karena itu gerak yang dikendalikan pengguna
+- [x] T5.4 Fallback tanpa WebGL (`Fallback.tsx`, 4 gambar render) dan `Boundary` untuk kegagalan scene; diuji dengan WebGL dimatikan
+- [x] T5.5 Fokus keyboard terlihat, label tombol, seluruh teks di DOM (`A11y`), live region, kontras diukur: semua ≥ 4,5:1 (teks utama 17:1, muted 6,3:1, aksen merah muda 5,4:1)
+- [x] T5.6 SEO: title, description, canonical, Open Graph, Twitter card, `og.jpg` 1200×630, noscript
+- [x] T5.7 Ukuran: GLB total 2,3 MB (batas 8 MB); muat awal sampai loader selesai 1,55 MB mentah (JS 1,3 MB sebelum gzip, ±0,38 MB sesudah), batas 2 MB. Dunia berikutnya dimuat setelah loader
+- [~] T5.8 Diuji di Chromium desktop dan emulasi ponsel (390×844) dengan reduced-motion, serta tanpa WebGL. Firefox: uji otomatis gagal di tahap navigasi harness (bukan hasil aplikasi), Safari dan perangkat nyata belum diuji. Perlu dicek manual
+- [x] T5.9 `.github/workflows/deploy.yml` (build `VITE_BASE=/portal-journey/`, deploy GitHub Pages), `README.md`, `docs/credits.md`
 - [ ] T5.10 Rilis dan verifikasi di URL produksi — 1 jam
 
 ## Total Perkiraan

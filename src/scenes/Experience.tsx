@@ -1,5 +1,5 @@
 import { Suspense, useEffect, useRef } from 'react'
-import { useGLTF } from '@react-three/drei'
+import { PerformanceMonitor, useGLTF } from '@react-three/drei'
 import { PostFx } from './PostFx'
 import { WorldPanels } from './WorldPanels'
 import { CameraRail } from './CameraRail'
@@ -16,15 +16,19 @@ const MODELS = ['void-hub', 'neon-district', 'crystal-cavern', 'final-gate']
 export function Experience() {
   const bloom = useRef<{ intensity: number } | null>(null)
   const active = useJourney((s) => s.active)
+  const ready = useJourney((s) => s.ready)
+  const lowerQuality = useJourney((s) => s.lowerQuality)
 
   // preload dunia setelah yang akan dibuka berikutnya
   useEffect(() => {
+    if (!ready) return
     const next = WORLDS[active + 2]
     if (next && MODELS.includes(next.id)) useGLTF.preload(assetUrl(`models/${next.id}.glb`))
-  }, [active])
+  }, [active, ready])
 
   return (
     <>
+      <PerformanceMonitor onDecline={lowerQuality} />
       <CameraRail />
       <ThemeController
         onBloom={(v) => {
@@ -34,7 +38,7 @@ export function Experience() {
       <ThemeLights />
       {/* hanya dunia aktif dan berikutnya yang dipasang; yang lain dilepas */}
       {WORLDS.map((w, i) =>
-        i === active || i === active + 1 ? (
+        i === active || (i === active + 1 && ready) ? (
           <Suspense key={w.id} fallback={null}>
             {WORLD_VIEWS[w.id](i)}
           </Suspense>

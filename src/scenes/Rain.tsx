@@ -1,5 +1,7 @@
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
+import { PARTICLE_FACTOR, reducedMotion } from '../lib/motion'
+import { useJourney } from '../store/useJourney'
 import { BufferAttribute, BufferGeometry, LineSegments } from 'three'
 
 interface Props {
@@ -12,8 +14,10 @@ interface Props {
 }
 
 /** Hujan: garis vertikal yang jatuh. Posisi diperbarui di CPU (ringan untuk ±700 tetes). */
-export function Rain({ count = 700, area, height = 26, color = '#9fd8ff', masked, stencil }: Props) {
+export function Rain({ count: base = 700, area, height = 26, color = '#9fd8ff', masked, stencil }: Props) {
   const ref = useRef<LineSegments>(null)
+  const quality = useJourney((s) => s.quality)
+  const count = Math.max(60, Math.round(base * PARTICLE_FACTOR[quality]))
   const { geo, speeds } = useMemo(() => {
     const g = new BufferGeometry()
     const pos = new Float32Array(count * 6)
@@ -30,6 +34,7 @@ export function Rain({ count = 700, area, height = 26, color = '#9fd8ff', masked
   }, [count, area, height])
 
   useFrame((_, dt) => {
+    if (reducedMotion) return
     const attr = geo.getAttribute('position') as BufferAttribute
     const a = attr.array as Float32Array
     const d = Math.min(dt, 0.05)

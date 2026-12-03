@@ -1,5 +1,7 @@
 import { useMemo } from 'react'
 import { useFrame } from '@react-three/fiber'
+import { PARTICLE_FACTOR, reducedMotion } from '../lib/motion'
+import { useJourney } from '../store/useJourney'
 import { AdditiveBlending, BufferAttribute, BufferGeometry, CanvasTexture, SRGBColorSpace } from 'three'
 
 let dot: CanvasTexture | null = null
@@ -29,7 +31,9 @@ interface Props {
 }
 
 /** Debu/spora melayang. Posisi diperbarui di CPU. */
-export function Motes({ count = 160, box, color, size = 0.14, speed = 0.25, masked, stencil }: Props) {
+export function Motes({ count: base = 160, box, color, size = 0.14, speed = 0.25, masked, stencil }: Props) {
+  const quality = useJourney((s) => s.quality)
+  const count = Math.max(20, Math.round(base * PARTICLE_FACTOR[quality]))
   const { geo, drift } = useMemo(() => {
     const g = new BufferGeometry()
     const pos = new Float32Array(count * 3)
@@ -46,6 +50,7 @@ export function Motes({ count = 160, box, color, size = 0.14, speed = 0.25, mask
   }, [count, box])
 
   useFrame(({ clock }, dt) => {
+    if (reducedMotion) return
     const attr = geo.getAttribute('position') as BufferAttribute
     const a = attr.array as Float32Array
     const t = clock.elapsedTime

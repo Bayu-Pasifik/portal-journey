@@ -13,13 +13,13 @@ Bagian yang bergantung pada keputusan terbuka (lihat `PLAN.md` §11) ditandai **
 
 ## Fase 1 — Prototype Mekanik
 
-- [ ] T1.1 Komponen `Experience` dengan `Canvas`, `ScrollControls`, halaman scroll panjang — 2 jam
-- [ ] T1.2 `CameraRail`: `CatmullRomCurve3` melewati portal, kamera mengikuti `scroll.offset`, arah pandang dari tangent — 3 jam
-- [ ] T1.3 `Portal` placeholder (torus emisif + `Mask` stencil) — 2 jam
-- [ ] T1.4 Dua dunia placeholder dari primitif geometri, terlihat hanya lewat portal sampai ditembus — 3 jam
-- [ ] T1.5 Hook `useWorldTheme`: lerp fog, warna latar, bloom berdasarkan jarak ke portal — 2 jam
-- [ ] T1.6 Uji stencil bersama `EffectComposer`; catat solusi bila glitch — 2 jam
-- [ ] T1.7 Zustand store: dunia aktif, progress, audio — 1 jam
+- [x] T1.1 Komponen `Experience` dengan `Canvas`, layer scroll native `ScrollLayer` (drei `ScrollControls` diganti: event scroll tidak sampai di setup ini)
+- [x] T1.2 `CameraRail`: `CatmullRomCurve3` melewati portal, kamera mengikuti scroll dengan damping, arah pandang dari kurva, FOV melebar dekat portal
+- [x] T1.3 `Portal` placeholder (cincin emisif berdenyut + `Mask` stencil)
+- [x] T1.4 Dua dunia placeholder dari primitif geometri, terlihat hanya lewat portal sampai ditembus — 3 jam
+- [x] T1.5 Hook `useWorldTheme`: lerp fog, warna latar, bloom berdasarkan jarak ke portal — 2 jam
+- [x] T1.6 Uji stencil bersama `EffectComposer`; solusi: `stencilBuffer` + `multisampling={0}`, langit dunia tanpa depthWrite
+- [x] T1.7 Zustand store: dunia aktif, progress, audio — 1 jam
 
 **Selesai bila:** scroll membawa kamera menembus dua portal, warna dan fog berubah mulus, tanpa glitch stencil.
 

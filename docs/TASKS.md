@@ -9,7 +9,7 @@ Bagian yang bergantung pada keputusan terbuka (lihat `PLAN.md` §11) ditandai **
 - [x] T0.2 Blender MCP terhubung (Blender 5.3.0, `execute_code` jalan). Addon protokol 16 vs 17 hanya peringatan; update opsional lewat `uvx mcp-for-blender install-addon`
 - [x] T0.3 Scaffold Vite + React + TypeScript + R3F + drei + postprocessing + zustand (build lulus)
 - [x] T0.4 Init git, `.gitignore`, repo GitHub `Bayu-Pasifik/portal-journey` (kosong, publik)
-- [ ] T0.5 Siapkan ComfyUI: checkpoint, LoRA gaya, workflow dasar (txt2img, panorama, tileable) — 2 jam
+- [x] T0.5 ComfyUI siap: Z-Image Turbo (tidak ada checkpoint SD/LoRA), workflow `comfy/workflows/zimage-txt2img.json`, runner `comfy/run.mjs`, tes gambar lulus. Konsistensi gaya lewat awalan prompt di `docs/prompts.md`
 
 ## Fase 1 — Prototype Mekanik
 

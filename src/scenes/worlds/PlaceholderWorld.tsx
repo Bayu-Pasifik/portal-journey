@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { useMask } from '@react-three/drei'
-import { BackSide } from 'three'
+import { WorldSky } from '../WorldSky'
 import { WORLDS, maskId, worldZ } from '../../lib/worlds'
 import { useJourney } from '../../store/useJourney'
 
@@ -36,11 +36,7 @@ export function PlaceholderWorld({ index }: { index: number }) {
 
   return (
     <group position={[0, 0, worldZ(index)]}>
-      {/* langit: tidak menulis depth supaya langit dunia berikutnya bisa tampil lewat portal */}
-      <mesh renderOrder={masked ? 1 : -1000}>
-        <sphereGeometry args={[70, 32, 16]} />
-        <meshBasicMaterial color={def.theme.dominant} side={BackSide} fog={false} depthWrite={false} {...sp} />
-      </mesh>
+      <WorldSky color={def.theme.dominant} masked={masked} stencil={stencil} />
       <mesh rotation-x={-Math.PI / 2} position-y={0}>
         <circleGeometry args={[40, 64]} />
         <meshStandardMaterial color={def.theme.dominant} roughness={0.9} {...sp} />
@@ -51,7 +47,6 @@ export function PlaceholderWorld({ index }: { index: number }) {
           <meshStandardMaterial color={def.theme.dominant} emissive={def.theme.accent} emissiveIntensity={0.35} {...sp} />
         </mesh>
       ))}
-      <pointLight position={[0, 6, -4]} color={def.theme.accent} intensity={60} distance={40} />
     </group>
   )
 }

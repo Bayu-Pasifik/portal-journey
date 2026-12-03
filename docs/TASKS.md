@@ -25,15 +25,15 @@ Bagian yang bergantung pada keputusan terbuka (lihat `PLAN.md` §11) ditandai **
 
 ## Fase 2 — Dunia 1 (jalur aset penuh)
 
-- [ ] T2.1 Konsep dunia 1 di ComfyUI (min. 8 varian, pilih 1), simpan prompt + seed ke `docs/prompts.md` — 2 jam
-- [ ] T2.2 Panorama langit dunia 1, turunkan ke 2048×1024 — 2 jam
-- [ ] T2.3 Tekstur tileable + normal + roughness (3–4 buah) — 3 jam
-- [ ] T2.4 Blockout dunia 1 di Blender via MCP (skala 1 unit = 1 m) — 4 jam
-- [ ] T2.5 Modeling detail low-poly, UV, material Principled sederhana — 6 jam
-- [ ] T2.6 Bake AO + lightmap — 2 jam
-- [ ] T2.7 Export GLB, jalankan `gltf-transform optimize` (meshopt + KTX2), cek ukuran — 1 jam
-- [ ] T2.8 Muat di R3F (`useGLTF`), pasang material toon + outline, atur cahaya — 3 jam
-- [ ] T2.9 Partikel/efek khas dunia 1 — 2 jam
+- [x] T2.1 Konsep Neon District: 8 varian, dipilih seed 12 (`docs/concepts/neon-district.webp`), prompt di `docs/prompts.md`
+- [x] T2.2 Langit Neon District 2048×1024 (bukan equirect sejati; di three dicerminkan agar sambungan tersembunyi)
+- [x] T2.3 Tekstur aspal, dinding, logam + normal + roughness lewat `tools/maps.mjs`
+- [x] T2.4 Blockout dan modeling: `tools/blender/neon_district.py` (jalan 12 m, 2 sisi gedung, skala 1 unit = 1 m)
+- [x] T2.5 Detail low-poly: atap, tangki, antena, kanopi, rolling shutter, papan neon, tiang lampu, marka; UV planar berskala meter, material digabung jadi 8 objek (±5,9k tri)
+- [x] T2.6 Bake AO ke vertex color (`tools/blender/bake_ao.py`, Cycles, jarak 6 m); bukan lightmap atlas
+- [x] T2.7 Export GLB, `tools/optimize-glb.mjs` (webp + meshopt + quantize): 8,2 MB menjadi 1,5 MB. KTX2 tidak dipakai karena `toktx` tidak ada; webp didukung three
+- [x] T2.8 `NeonDistrict.tsx`: GLB dimuat, material jadi toon, stencil lewat portal, lampu global konstan (`ThemeLights`). Outline belum
+- [x] T2.9 Hujan (`Rain`), kedip neon, langit bertekstur
 
 **Selesai bila:** dunia 1 tampil di dalam portal dan terlihat sesuai `DESIGN.md`, GLB < 2 MB, > 60 fps di laptop menengah.
 

@@ -13,3 +13,10 @@ Setelan: 8 langkah, cfg 1, `res_multistep` / `simple`, shift 3. Tidak ada LoRA g
 | Tanggal | Prefix | Seed | Ukuran | Prompt (setelah awalan) |
 |---------|--------|------|--------|-------------------------|
 | 2026-12-03 | void-test | 7 | 1344×768 | a vast dark void with a giant glowing cyan ring portal floating in the center, drifting star dust, thin cyan grid lines fading on a circular floor, deep purple and black palette |
+| 2026-12-03 | neon-c (8 varian) | 11–18 | 896×512 | a narrow cyberpunk night street seen from the middle of the road, low-poly stylized buildings on both sides, glowing magenta and cyan neon signs, hanging cables, wet asphalt reflecting neon, vertical rain streaks, deep purple dark sky, an elliptical glowing portal at the far end of the street. **Dipilih seed 12** (`docs/concepts/neon-district.webp`) |
+| 2026-12-03 | neon-sky | 21 | 2048×1024 | equirectangular 360 degree panorama, night sky above a distant cyberpunk city skyline, magenta and cyan neon glow on low purple rain clouds, dark deep purple sky, stars, no ground details, seamless horizontal wrap. Hasilnya bukan equirectangular sejati; di three dipakai `MirroredRepeatWrapping` |
+| 2026-12-03 | neon-asphalt | 31 | 1024×1024 | seamless tileable texture, top-down flat view, wet dark asphalt road with faint magenta and cyan neon reflections, small puddles, stylized cel shaded, no perspective |
+| 2026-12-03 | neon-wall | 32 | 1024×1024 | seamless tileable texture, flat front view, dark concrete building facade with rows of small windows, a few lit magenta windows, stylized cel shaded, no perspective, no sky |
+| 2026-12-03 | neon-metal | 33 | 1024×1024 | seamless tileable texture, flat front view, dark corrugated metal shutter with thin glowing magenta stripe lines, stylized cel shaded, no perspective |
+
+Normal dan roughness map dibuat dari albedo oleh `tools/maps.mjs` (Sobel pada luminansi); file normal tidak di-commit karena bisa dibuat ulang.

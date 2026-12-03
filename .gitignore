@@ -11,3 +11,5 @@ comfy/output/
 comfy/models/
 *.tmp
 *.tsbuildinfo
+
+blender/tex/*_normal.webp

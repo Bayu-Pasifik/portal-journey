@@ -1,9 +1,11 @@
-import { useRef } from 'react'
+import { Suspense, useRef } from 'react'
 import { Bloom, EffectComposer, Vignette } from '@react-three/postprocessing'
 import { CameraRail } from './CameraRail'
 import { Portal } from './Portal'
 import { ThemeController } from './ThemeController'
 import { PlaceholderWorld } from './worlds/PlaceholderWorld'
+import { NeonDistrict } from './worlds/NeonDistrict'
+import { ThemeLights } from './ThemeLights'
 import { PORTAL_COUNT, WORLDS } from '../lib/worlds'
 
 export function Experience() {
@@ -17,9 +19,11 @@ export function Experience() {
           if (bloom.current) bloom.current.intensity = v
         }}
       />
-      <ambientLight intensity={0.5} />
-      {WORLDS.map((_, i) => (
-        <PlaceholderWorld key={i} index={i} />
+      <ThemeLights />
+      {WORLDS.map((w, i) => (
+        <Suspense key={w.id} fallback={null}>
+          {w.id === 'neon-district' ? <NeonDistrict index={i} /> : <PlaceholderWorld index={i} />}
+        </Suspense>
       ))}
       {Array.from({ length: PORTAL_COUNT }, (_, i) => (
         <Portal key={i} index={i} />

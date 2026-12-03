@@ -1,7 +1,7 @@
 import { useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { CatmullRomCurve3, Vector3, MathUtils, PerspectiveCamera } from 'three'
-import { PORTAL_COUNT, PORTAL_OFFSET, RAIL_Y, WORLDS, portalZ, worldZ } from '../lib/worlds'
+import { PORTAL_COUNT, RAIL_Y, WORLDS, portalZ, worldZ } from '../lib/worlds'
 import { useJourney } from '../store/useJourney'
 import { input } from '../lib/input'
 
@@ -10,10 +10,10 @@ export function buildRail() {
   WORLDS.forEach((_, i) => {
     const sx = i % 2 === 0 ? 2.2 : -2.2
     pts.push(new Vector3(sx, 1.8, worldZ(i) + 8))
-    pts.push(new Vector3(-sx * 0.6, 2.2, worldZ(i) - 4))
+    if (i < PORTAL_COUNT) pts.push(new Vector3(-sx * 0.6, 2.2, worldZ(i) - 4))
     if (i < PORTAL_COUNT) pts.push(new Vector3(0, RAIL_Y, portalZ(i)))
   })
-  pts.push(new Vector3(0, RAIL_Y, worldZ(WORLDS.length - 1) - PORTAL_OFFSET + 4))
+  pts.push(new Vector3(0, RAIL_Y, worldZ(WORLDS.length - 1) - 6))
   return new CatmullRomCurve3(pts, false, 'centripetal')
 }
 

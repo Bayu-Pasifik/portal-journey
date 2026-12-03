@@ -4,6 +4,7 @@ import { Mask } from '@react-three/drei'
 import type { Mesh, MeshBasicMaterial } from 'three'
 import { PORTAL_Y, WORLDS, maskId, portalZ } from '../lib/worlds'
 import { useJourney } from '../store/useJourney'
+import { PortalShimmer } from './PortalShimmer'
 
 const SX = 0.75 // elips vertikal
 const R = 4
@@ -29,6 +30,9 @@ export function Portal({ index }: { index: number }) {
       <Mask id={maskId(index)} scale={[SX, 1, 1]}>
         <circleGeometry args={[R, 64]} />
       </Mask>
+      <group scale={[SX, 1, 1]}>
+        <PortalShimmer color={accent} radius={R} />
+      </group>
       <mesh ref={ring} scale={[SX, 1, 1]}>
         <torusGeometry args={[R, 0.18, 16, 96]} />
         <meshBasicMaterial ref={mat} color={accent} toneMapped={false} />

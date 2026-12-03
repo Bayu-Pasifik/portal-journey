@@ -1,6 +1,6 @@
 # Portal Journey — Tasks
 
-Legenda: `[ ]` belum, `[~]` berjalan, `[x]` selesai. Estimasi dalam jam (jam kerja efektif).
+Legenda: `[ ]` belum, `[~]` berjalan, `[x]` selesai, `[-]` ditunda/dibatalkan. Estimasi dalam jam (jam kerja efektif).
 Bagian yang bergantung pada keputusan terbuka (lihat `PLAN.md` §11) ditandai **(blokir)**.
 
 ## Fase 0 — Persiapan
@@ -41,14 +41,14 @@ Bagian yang bergantung pada keputusan terbuka (lihat `PLAN.md` §11) ditandai **
 
 Ulangi T2.1–T2.9 per dunia. Estimasi per dunia: ± 20 jam, berkurang seiring workflow matang.
 
-- [ ] T3.1 Dunia 0 Void Hub — 12 jam
-- [ ] T3.2 Dunia 2 Sky Ruins — 18 jam
-- [ ] T3.3 Dunia 3 Crystal Cavern — 18 jam
-- [ ] T3.4 Dunia 4 Ember Wastes — 18 jam
-- [ ] T3.5 Dunia 5 Final Gate — 14 jam
-- [ ] T3.6 Postprocessing final: Bloom, Vignette, chromatic aberration saat tembus portal — 3 jam
-- [ ] T3.7 Shader riak di bidang portal — 3 jam
-- [ ] T3.8 Preload dunia berikutnya, unmount dunia yang jauh — 3 jam
+- [x] T3.1 Dunia 0 Void Hub: `tools/blender/void_hub.py` (lantai bergaris cyan, monolit, serpihan), langit nebula, debu melayang
+- [-] T3.2 Dunia 2 Sky Ruins — ditunda pasca-MVP (PLAN §11)
+- [x] T3.3 Dunia Crystal Cavern: terowongan gua prosedural, kristal emisif, stalaktit, AO bake, spora melayang
+- [-] T3.4 Dunia 4 Ember Wastes — ditunda pasca-MVP (PLAN §11)
+- [x] T3.5 Dunia Final Gate: plaza marmer emas, pilar, gerbang bercahaya, debu emas naik
+- [x] T3.6 Postprocessing: Bloom (per tema), Vignette, Chromatic Aberration melonjak + flash putih saat tembus portal (`PostFx`, `.flash`)
+- [x] T3.7 Shader riak di bidang portal (`PortalShimmer`, aditif, cincin riak + tepi bergelombang)
+- [x] T3.8 Hanya dunia aktif + berikutnya yang dipasang, preload dunia setelahnya, lampu konstan (`Experience`)
 
 Untuk MVP, kerjakan hanya dunia 0, 1, dan 5 (+ satu dunia tengah).
 

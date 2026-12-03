@@ -13,3 +13,6 @@ body { font-family: system-ui, sans-serif; overflow: hidden; }
 .hud-name { color: var(--muted); }
 .scroll-layer { position: fixed; inset: 0; overflow-y: auto; scrollbar-width: none; outline: none; z-index: 4; }
 .scroll-layer::-webkit-scrollbar { display: none; }
+.flash { position: fixed; inset: 0; background: #fff; opacity: 0; pointer-events: none; animation: flash 520ms ease-out; z-index: 3; }
+@keyframes flash { 0% { opacity: 0.75; } 25% { opacity: 0.5; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .flash { animation-duration: 1ms; } }

@@ -20,3 +20,8 @@ Setelan: 8 langkah, cfg 1, `res_multistep` / `simple`, shift 3. Tidak ada LoRA g
 | 2026-12-03 | neon-metal | 33 | 1024×1024 | seamless tileable texture, flat front view, dark corrugated metal shutter with thin glowing magenta stripe lines, stylized cel shaded, no perspective |
 
 Normal dan roughness map dibuat dari albedo oleh `tools/maps.mjs` (Sobel pada luminansi); file normal tidak di-commit karena bisa dibuat ulang.
+| 2026-12-03 | void-sky | 41 | 2048×1024 | empty deep space nebula sky, dark violet and black, soft cyan glow clouds, many tiny stars and drifting star dust, a faint distant galaxy band, no ground, no objects |
+| 2026-12-03 | crystal-sky | 42 | 2048×1024 | dark underground cavern far wall panorama, deep teal darkness, distant glowing aqua crystal clusters, faint mist, rocky cave ceiling silhouettes, no ground details |
+| 2026-12-03 | crystal-rock | 43 | 1024×1024 | seamless tileable texture, flat view, dark blue-teal cave rock wall, faceted stylized cel shaded stone, subtle cyan mineral veins, no perspective |
+| 2026-12-03 | final-sky | 44 | 2048×1024 | golden hour heavenly sky panorama, warm gold and cream clouds, soft god rays, radiant light on the horizon, dark amber upper sky, no ground, no objects |
+| 2026-12-03 | final-marble | 45 | 1024×1024 | seamless tileable texture, top-down flat view, dark warm marble floor tiles with thin gold inlay lines, stylized cel shaded, no perspective |

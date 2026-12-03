@@ -54,14 +54,14 @@ Untuk MVP, kerjakan hanya dunia 0, 1, dan 5 (+ satu dunia tengah).
 
 ## Fase 4 — UI dan Konten
 
-- [ ] T4.1 Setup font self-host (subset woff2) dan token CSS dari `DESIGN.md` — 1.5 jam
-- [ ] T4.2 `Loader` dengan `useProgress` — 2 jam
-- [ ] T4.3 `ProgressRail` + klik untuk lompat antar dunia — 3 jam
-- [ ] T4.4 `TitleCard` animasi masuk/susut — 3 jam
-- [ ] T4.5 `WorldPanel` dengan `Html` drei + leader line — 4 jam
-- [ ] T4.6 `AudioToggle`, `SkipButton`, `CTAButton` — 3 jam
-- [ ] T4.7 Tulis konten teks per dunia (judul, tagline, paragraf pendek, CTA) — 3 jam
-- [ ] T4.8 Audio: ambient per dunia, SFX portal, crossfade — 4 jam
+- [x] T4.1 Font self-host via `@fontsource` (Unbounded, DM Sans, JetBrains Mono, subset latin woff2) + token CSS dari DESIGN.md
+- [x] T4.2 `Loader`: persen besar + garis progres (`useProgress`), wipe diagonal, pengaman 12 dtk
+- [x] T4.3 `ProgressRail`: titik per dunia, isi garis mengikuti progres, klik untuk lompat (`jumpTo`)
+- [x] T4.4 `TitleCard`: nomor, nama, tagline; masuk lalu menyusut ke HUD
+- [x] T4.5 `WorldPanels`: panel teks menempel di titik 3D (`Html` drei) dengan garis penunjuk, memudar menurut jarak kamera
+- [x] T4.6 `AudioToggle`, `SkipButton` (muncul setelah 3 dtk), `CTAButton` (tautan ke repo GitHub, muncul di akhir)
+- [x] T4.7 Konten per dunia di `src/lib/content.ts` (teks contoh studio fiktif; ganti sesuai brand nyata)
+- [x] T4.8 Audio sintetis WebAudio (`src/lib/audio.ts`): bed per dunia, whoosh portal, tick UI, crossfade 1,5 dtk. Tanpa berkas audio, jadi tanpa urusan lisensi
 
 ## Fase 5 — Optimasi dan Rilis
 

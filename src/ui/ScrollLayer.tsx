@@ -10,6 +10,7 @@ export function ScrollLayer() {
 
   useEffect(() => {
     const el = ref.current!
+    input.el = el
     const onScroll = () => {
       const max = el.scrollHeight - el.clientHeight
       input.scroll = max > 0 ? el.scrollTop / max : 0

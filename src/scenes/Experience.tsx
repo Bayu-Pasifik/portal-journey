@@ -1,6 +1,7 @@
 import { Suspense, useEffect, useRef } from 'react'
 import { useGLTF } from '@react-three/drei'
 import { PostFx } from './PostFx'
+import { WorldPanels } from './WorldPanels'
 import { CameraRail } from './CameraRail'
 import { Portal } from './Portal'
 import { ThemeController } from './ThemeController'
@@ -42,6 +43,7 @@ export function Experience() {
       {Array.from({ length: PORTAL_COUNT }, (_, i) => (
         <Portal key={i} index={i} />
       ))}
+      <WorldPanels />
       <PostFx bloomRef={bloom} />
     </>
   )

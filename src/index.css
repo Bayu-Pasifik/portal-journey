@@ -1,0 +1,10 @@
+:root {
+  --bg: #07070c;
+  --surface: #10111a;
+  --line: #2a2d3e;
+  --text: #eceef6;
+  --muted: #8a8fa8;
+}
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; height: 100%; background: var(--bg); color: var(--text); }
+body { font-family: system-ui, sans-serif; overflow: hidden; }

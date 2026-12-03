@@ -1,13 +1,16 @@
 import { Canvas } from '@react-three/fiber'
+import { Experience } from './scenes/Experience'
+import { Hud } from './ui/Hud'
+import { ScrollLayer } from './ui/ScrollLayer'
 
 export default function App() {
   return (
-    <Canvas camera={{ position: [0, 0, 5], fov: 50 }}>
-      <color attach="background" args={['#07070c']} />
-      <mesh>
-        <torusGeometry args={[1.2, 0.1, 16, 64]} />
-        <meshBasicMaterial color="#38e8ff" />
-      </mesh>
-    </Canvas>
+    <>
+      <Canvas camera={{ position: [2.2, 1.8, 8], fov: 50 }} gl={{ stencil: true, antialias: true }} dpr={[1, 1.5]}>
+        <Experience />
+      </Canvas>
+      <ScrollLayer />
+      <Hud />
+    </>
   )
 }

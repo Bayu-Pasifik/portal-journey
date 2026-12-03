@@ -8,3 +8,8 @@
 * { box-sizing: border-box; }
 html, body, #root { margin: 0; height: 100%; background: var(--bg); color: var(--text); }
 body { font-family: system-ui, sans-serif; overflow: hidden; }
+.hud { position: fixed; left: 24px; top: 20px; display: flex; gap: 12px; align-items: baseline; pointer-events: none; font-family: ui-monospace, monospace; text-transform: uppercase; letter-spacing: .15em; font-size: 12px; z-index: 5; }
+.hud-num { font-size: 28px; color: var(--text); }
+.hud-name { color: var(--muted); }
+.scroll-layer { position: fixed; inset: 0; overflow-y: auto; scrollbar-width: none; outline: none; z-index: 4; }
+.scroll-layer::-webkit-scrollbar { display: none; }

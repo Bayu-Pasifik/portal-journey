@@ -13,3 +13,4 @@ comfy/models/
 *.tsbuildinfo
 
 blender/tex/*_normal.webp
+blender/export/

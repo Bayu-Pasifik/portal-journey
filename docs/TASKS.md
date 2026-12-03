@@ -74,7 +74,7 @@ Untuk MVP, kerjakan hanya dunia 0, 1, dan 5 (+ satu dunia tengah).
 - [x] T5.7 Ukuran: GLB total 2,3 MB (batas 8 MB); muat awal sampai loader selesai 1,55 MB mentah (JS 1,3 MB sebelum gzip, ±0,38 MB sesudah), batas 2 MB. Dunia berikutnya dimuat setelah loader
 - [~] T5.8 Diuji di Chromium desktop dan emulasi ponsel (390×844) dengan reduced-motion, serta tanpa WebGL. Firefox: uji otomatis gagal di tahap navigasi harness (bukan hasil aplikasi), Safari dan perangkat nyata belum diuji. Perlu dicek manual
 - [x] T5.9 `.github/workflows/deploy.yml` (build `VITE_BASE=/portal-journey/`, deploy GitHub Pages), `README.md`, `docs/credits.md`
-- [ ] T5.10 Rilis dan verifikasi di URL produksi — 1 jam
+- [x] T5.10 Rilis dan verifikasi di https://bayu-pasifik.github.io/portal-journey/: 4 dunia terjangkau lewat scroll, CTA muncul, 0 error konsol, 0 respons 4xx
 
 ## Total Perkiraan
 
